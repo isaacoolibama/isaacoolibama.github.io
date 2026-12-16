@@ -103,7 +103,7 @@ function lerScroll() {
   const delta = y - scrollYAnterior;
   if (Math.abs(delta) > 0.5) {
     scrollDir = delta > 0 ? 1 : -1;
-    faseContinua += delta * 0.0018;
+    faseContinua += delta * 0.0024;
   }
   scrollYAnterior = y;
   scrollNorm = max > 0 ? y / max : 0;

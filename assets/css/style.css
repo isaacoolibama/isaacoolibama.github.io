@@ -580,9 +580,10 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
   .eyebrow::before,
   .varredor,
   .malha,
-  .orbitas span { animation: none !important; }
+  .orbitas span,
+  .onda { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; filter: none; }
-  .progresso-leitura, .varredor, .campo-particulas { display: none; }
+  .progresso-leitura, .varredor, .campo-particulas, .ondas { display: none; }
   .project-card { transition: border-color 0.2s ease; }
 }
 
@@ -1323,6 +1324,68 @@ footer {
   mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
 }
 
+/* Ondas / barras de fundo — sobem, descem e deslizam com o scroll */
+.ondas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.onda {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: min(30vh, 240px);
+  will-change: transform;
+}
+.onda path {
+  fill: color-mix(in srgb, var(--marca) 16%, transparent);
+}
+.onda-b path {
+  fill: color-mix(in srgb, var(--petroleo) 12%, transparent);
+}
+.onda-c path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--marca) 45%, transparent);
+  stroke-linecap: round;
+}
+.onda-a {
+  top: 12%;
+  opacity: 0.5;
+  transform:
+    translate3d(
+      calc(var(--fase, 0) * -42px * var(--scroll-dir, 1)),
+      calc(var(--scroll, 0) * 28vh * var(--scroll-dir, 1)),
+      0
+    )
+    scaleY(calc(0.9 + var(--scroll, 0) * 0.4));
+  transition: transform 0.1s linear;
+}
+.onda-b {
+  top: 42%;
+  opacity: 0.38;
+  transform:
+    translate3d(
+      calc(var(--fase, 0) * 54px * var(--scroll-dir, 1)),
+      calc(var(--scroll, 0) * -22vh * var(--scroll-dir, 1)),
+      0
+    )
+    scaleY(calc(1.05 + var(--scroll, 0) * 0.25));
+  transition: transform 0.12s linear;
+}
+.onda-c {
+  top: 68%;
+  height: min(20vh, 150px);
+  opacity: 0.85;
+  transform: translate3d(
+    calc(var(--fase, 0) * -68px * var(--scroll-dir, 1)),
+    calc(var(--scroll, 0) * 14vh * var(--scroll-dir, 1)),
+    0
+  );
+  transition: transform 0.08s linear;
+}
+
 html[data-dir="cima"] .malha {
   animation-direction: reverse;
 }
@@ -1619,6 +1682,16 @@ html[data-tema="escuro"] .varredor {
     rgba(148, 163, 184, 0.06) 55%,
     transparent 100%
   );
+}
+
+html[data-tema="escuro"] .onda path {
+  fill: rgba(34, 197, 94, 0.12);
+}
+html[data-tema="escuro"] .onda-b path {
+  fill: rgba(148, 163, 184, 0.1);
+}
+html[data-tema="escuro"] .onda-c path {
+  stroke: rgba(134, 239, 172, 0.45);
 }
 
 html[data-tema="escuro"] .ruido {
