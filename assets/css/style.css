@@ -908,10 +908,10 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
   font-size: 0.88rem;
   color: var(--text-dim);
   padding: 16px;
-  background: var(--bg-alt);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 .cert-item { text-decoration: none; }
 .cert-item:hover { border-color: var(--cyan); }
@@ -943,12 +943,10 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
 /* certificacao oficial em destaque (com badge verificavel) */
 .cert-item--featured {
   text-decoration: none;
-  border-color: rgba(115, 214, 129, 0.5);
-  background:
-    linear-gradient(115deg, rgba(115, 214, 129, 0.09), rgba(115, 214, 129, 0) 55%),
-    var(--bg-alt);
+  border-color: color-mix(in srgb, var(--marca) 45%, var(--border));
+  background: var(--surface);
 }
-.cert-item--featured:hover { border-color: var(--cyan); }
+.cert-item--featured:hover { border-color: var(--marca); }
 .cert-item--featured .cert-badge {
   width: 42px;
   height: auto;
@@ -991,19 +989,17 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
 .cert-item--offline { cursor: default; }
 .cert-item--offline:hover { transform: none; border-color: var(--border); }
 
-/* certs no tom AgitCode (sem azul/rosa/roxo de emissora) */
+/* certs no tom AgitCode (sem degradê) */
 .cert-item--fiap,
 .cert-item--alura,
 .cert-item--udemy {
-  --marca-rgb: 115, 214, 129;
-  border-color: rgba(var(--marca-rgb), 0.3);
-  background:
-    linear-gradient(115deg, rgba(var(--marca-rgb), 0.08), rgba(var(--marca-rgb), 0) 55%),
-    var(--bg-alt);
+  --marca-rgb: 34, 197, 94;
+  border-color: color-mix(in srgb, var(--marca) 32%, var(--border));
+  background: var(--surface);
 }
 .cert-item--fiap:hover,
 .cert-item--alura:hover,
-.cert-item--udemy:hover { border-color: rgba(var(--marca-rgb), 0.75); }
+.cert-item--udemy:hover { border-color: var(--marca); }
 
 .cert-item--fiap  > svg,
 .cert-item--alura > svg,
@@ -1495,26 +1491,7 @@ p, h1, h2, h3, h4, li, .section-title, .section-sub, .hero-desc, .hero-role,
   box-shadow: var(--shadow);
 }
 .floaty::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.45), transparent 55%) border-box;
-  -webkit-mask:
-    linear-gradient(#000 0 0) padding-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) padding-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0.45;
-  animation: floaty-pulse 3.6s ease-in-out infinite;
-}
-@keyframes floaty-pulse {
-  0%, 100% { opacity: 0.25; transform: scale(1); }
-  50% { opacity: 0.65; transform: scale(1.03); }
+  content: none;
 }
 
 .gradient-text { color: var(--marca); }
