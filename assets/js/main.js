@@ -237,56 +237,130 @@ atualizarProgresso();
   requestAnimationFrame(passo);
 }());
 
-/* Linhas leves aleatórias — passam sozinhas no fundo (não só no scroll) */
+/* Linhas leves: onda, cascata, vertical, estrela cadente, flash */
 (function iniciarLinhasPassantes() {
   const camada = document.getElementById('linhasFundo');
   if (!camada || reduzirMovimento) return;
 
-  function caminhoAleatorio() {
-    const y1 = 20 + Math.random() * 20;
-    const y2 = 10 + Math.random() * 40;
-    const y3 = 15 + Math.random() * 30;
-    const y4 = 20 + Math.random() * 20;
-    return `M0 ${y1.toFixed(1)} C360 ${y2.toFixed(1)} 720 ${y3.toFixed(1)} 1440 ${y4.toFixed(1)}`;
+  const tipos = ['onda', 'queda', 'subida', 'estrela', 'flash', 'cascata'];
+
+  function corClasse() {
+    return Math.random() > 0.5 ? ' petroleo' : '';
   }
 
-  function lançarLinha() {
-    const el = document.createElement('div');
-    el.className = `linha-passante${Math.random() > 0.55 ? ' petroleo' : ''}`;
-    const top = 8 + Math.random() * 78;
-    const dur = 9 + Math.random() * 14;
-    const atraso = Math.random() * 0.4;
-    const dy = (Math.random() - 0.5) * 40;
-    const dir = Math.random() > 0.5 ? 1 : -1;
-    el.style.top = `${top}%`;
-    el.innerHTML = `<svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="${caminhoAleatorio()}"/></svg>`;
-    camada.appendChild(el);
+  function ondaPath() {
+    const a = 12 + Math.random() * 16;
+    const b = 4 + Math.random() * 28;
+    const c = 8 + Math.random() * 24;
+    const d = 10 + Math.random() * 18;
+    return `M0 ${a.toFixed(1)} C240 ${b.toFixed(1)} 480 ${c.toFixed(1)} 720 ${(a + d) / 2} S1200 ${b.toFixed(1)} 1440 ${d.toFixed(1)}`;
+  }
 
-    const de = dir > 0 ? '-8%' : '8%';
-    const para = dir > 0 ? '8%' : '-8%';
-    const anim = el.animate(
-      [
-        { transform: `translate3d(${de}, 0, 0)`, opacity: 0 },
-        { transform: `translate3d(0, ${dy * 0.35}px, 0)`, opacity: 0.55, offset: 0.18 },
-        { transform: `translate3d(${para}, ${dy}px, 0)`, opacity: 0 },
-      ],
-      {
-        duration: dur * 1000,
-        delay: atraso * 1000,
-        easing: 'linear',
-        fill: 'forwards',
-      },
-    );
+  function animar(el, keyframes, opts) {
+    const anim = el.animate(keyframes, { ...opts, fill: 'forwards' });
     anim.onfinish = () => el.remove();
   }
 
-  lançarLinha();
-  function agenda() {
-    lançarLinha();
-    const proximo = 1800 + Math.random() * 3200;
-    setTimeout(agenda, proximo);
+  function lançarOnda() {
+    const el = document.createElement('div');
+    el.className = `linha-fx onda${corClasse()}`;
+    el.style.top = `${6 + Math.random() * 82}%`;
+    el.innerHTML = `<svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="${ondaPath()}"/></svg>`;
+    camada.appendChild(el);
+    const dir = Math.random() > 0.5 ? 1 : -1;
+    const dy = (Math.random() - 0.5) * 50;
+    animar(el, [
+      { transform: `translate3d(${dir * -12}%, 0, 0)`, opacity: 0 },
+      { transform: `translate3d(0, ${dy * 0.4}px, 0)`, opacity: 0.5, offset: 0.2 },
+      { transform: `translate3d(${dir * 12}%, ${dy}px, 0)`, opacity: 0 },
+    ], { duration: 7000 + Math.random() * 9000, easing: 'linear' });
   }
-  setTimeout(agenda, 1200 + Math.random() * 1500);
+
+  function lançarVertical(tipo) {
+    const el = document.createElement('div');
+    el.className = `linha-fx ${tipo}${corClasse()}`;
+    el.style.left = `${4 + Math.random() * 92}%`;
+    const sway = (Math.random() - 0.5) * 30;
+    el.innerHTML = `<svg viewBox="0 0 24 800" preserveAspectRatio="none"><path d="M12 0 C${12 + sway} 200 ${12 - sway} 400 12 600 S${12 + sway * 0.5} 700 12 800"/></svg>`;
+    camada.appendChild(el);
+    const sobe = tipo === 'subida';
+    animar(el, [
+      { transform: `translate3d(0, ${sobe ? '18%' : '-18%'}, 0)`, opacity: 0 },
+      { transform: 'translate3d(0, 0, 0)', opacity: 0.45, offset: 0.22 },
+      { transform: `translate3d(${sway}px, ${sobe ? '-18%' : '18%'}, 0)`, opacity: 0 },
+    ], { duration: 5500 + Math.random() * 7000, easing: 'linear' });
+  }
+
+  function lançarEstrela() {
+    const el = document.createElement('div');
+    el.className = `linha-fx estrela${corClasse()}`;
+    const x = Math.random() * 85;
+    const y = Math.random() * 55;
+    el.style.left = `${x}%`;
+    el.style.top = `${y}%`;
+    const len = 40 + Math.random() * 70;
+    el.innerHTML = `<svg viewBox="0 0 120 120"><line x1="8" y1="8" x2="${len}" y2="${len}"/></svg>`;
+    camada.appendChild(el);
+    const dx = 80 + Math.random() * 160;
+    const dy = 80 + Math.random() * 160;
+    animar(el, [
+      { transform: 'translate3d(0,0,0) scale(0.4)', opacity: 0 },
+      { transform: `translate3d(${dx * 0.35}px, ${dy * 0.35}px, 0) scale(1)`, opacity: 0.7, offset: 0.15 },
+      { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.2)`, opacity: 0 },
+    ], { duration: 900 + Math.random() * 1400, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' });
+  }
+
+  function lançarFlash() {
+    const el = document.createElement('div');
+    el.className = `linha-fx flash${corClasse()}`;
+    el.style.left = `${5 + Math.random() * 55}%`;
+    el.style.top = `${8 + Math.random() * 80}%`;
+    el.innerHTML = `<svg viewBox="0 0 400 32" preserveAspectRatio="none"><path d="${ondaPath().replace(/1440/g, '400')}"/></svg>`;
+    camada.appendChild(el);
+    animar(el, [
+      { opacity: 0, transform: 'scaleX(0.6)' },
+      { opacity: 0.55, transform: 'scaleX(1)', offset: 0.35 },
+      { opacity: 0, transform: 'scaleX(1.05)' },
+    ], { duration: 1200 + Math.random() * 1600, easing: 'ease-in-out' });
+  }
+
+  function lançarCascata() {
+    const baseX = 8 + Math.random() * 84;
+    const qtd = 3 + Math.floor(Math.random() * 4);
+    for (let i = 0; i < qtd; i += 1) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = `linha-fx queda${corClasse()}`;
+        el.style.left = `${baseX + (Math.random() - 0.5) * 6}%`;
+        el.style.width = '16px';
+        el.innerHTML = '<svg viewBox="0 0 16 200" preserveAspectRatio="none"><line x1="8" y1="0" x2="8" y2="200"/></svg>';
+        el.querySelector('svg').style.height = `${40 + Math.random() * 90}px`;
+        camada.appendChild(el);
+        animar(el, [
+          { transform: 'translate3d(0, -20%, 0)', opacity: 0 },
+          { transform: 'translate3d(0, 40%, 0)', opacity: 0.4, offset: 0.3 },
+          { transform: 'translate3d(0, 110%, 0)', opacity: 0 },
+        ], { duration: 2200 + Math.random() * 2800, easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)' });
+      }, i * (180 + Math.random() * 220));
+    }
+  }
+
+  function lançar() {
+    const tipo = tipos[Math.floor(Math.random() * tipos.length)];
+    if (tipo === 'onda') lançarOnda();
+    else if (tipo === 'queda' || tipo === 'subida') lançarVertical(tipo);
+    else if (tipo === 'estrela') lançarEstrela();
+    else if (tipo === 'flash') lançarFlash();
+    else lançarCascata();
+  }
+
+  for (let i = 0; i < 3; i += 1) setTimeout(lançar, i * 400);
+  function agenda() {
+    lançar();
+    if (Math.random() > 0.65) setTimeout(lançar, 200 + Math.random() * 500);
+    setTimeout(agenda, 700 + Math.random() * 1600);
+  }
+  setTimeout(agenda, 600);
 }());
 
 /* Konami */

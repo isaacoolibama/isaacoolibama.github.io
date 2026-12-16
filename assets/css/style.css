@@ -1319,7 +1319,7 @@ footer {
   mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
 }
 
-/* Linhas leves aleatórias — passam sozinhas no fundo */
+/* Linhas leves aleatórias — onda, cascata, estrela cadente */
 .linhas-fundo {
   position: absolute;
   inset: 0;
@@ -1327,30 +1327,54 @@ footer {
   overflow: hidden;
   z-index: 0;
 }
-.linha-passante {
+.linha-fx {
   position: absolute;
-  left: -30%;
-  width: 160%;
-  height: 0;
-  border: none;
+  pointer-events: none;
   opacity: 0;
   will-change: transform, opacity;
 }
-.linha-passante svg {
+.linha-fx svg {
   display: block;
-  width: 100%;
-  height: 48px;
   overflow: visible;
 }
-.linha-passante path {
+.linha-fx path,
+.linha-fx line {
   fill: none;
-  stroke: color-mix(in srgb, var(--marca) 42%, transparent);
-  stroke-width: 1.25;
+  stroke: color-mix(in srgb, var(--marca) 48%, transparent);
+  stroke-width: 1.2;
   stroke-linecap: round;
 }
-.linha-passante.petroleo path {
-  stroke: color-mix(in srgb, var(--petroleo) 28%, transparent);
+.linha-fx.petroleo path,
+.linha-fx.petroleo line {
+  stroke: color-mix(in srgb, var(--petroleo) 32%, transparent);
 }
+.linha-fx.onda {
+  left: -25%;
+  width: 150%;
+  height: 40px;
+}
+.linha-fx.onda svg { width: 100%; height: 40px; }
+.linha-fx.queda,
+.linha-fx.subida {
+  top: -10%;
+  width: 24px;
+  height: 120%;
+}
+.linha-fx.queda svg,
+.linha-fx.subida svg { width: 24px; height: 100%; }
+.linha-fx.estrela {
+  width: 120px;
+  height: 120px;
+}
+.linha-fx.estrela svg { width: 100%; height: 100%; }
+.linha-fx.estrela line {
+  stroke-width: 1.4;
+}
+.linha-fx.flash {
+  width: 40%;
+  height: 32px;
+}
+.linha-fx.flash svg { width: 100%; height: 32px; }
 
 html[data-dir="cima"] .malha {
   animation-direction: reverse;
@@ -1631,11 +1655,13 @@ html[data-tema="escuro"] .varredor {
   );
 }
 
-html[data-tema="escuro"] .linha-passante path {
-  stroke: rgba(34, 197, 94, 0.35);
+html[data-tema="escuro"] .linha-fx path,
+html[data-tema="escuro"] .linha-fx line {
+  stroke: rgba(34, 197, 94, 0.38);
 }
-html[data-tema="escuro"] .linha-passante.petroleo path {
-  stroke: rgba(148, 163, 184, 0.28);
+html[data-tema="escuro"] .linha-fx.petroleo path,
+html[data-tema="escuro"] .linha-fx.petroleo line {
+  stroke: rgba(148, 163, 184, 0.3);
 }
 
 html[data-tema="escuro"] .ruido {
