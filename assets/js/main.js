@@ -1,13 +1,11 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const temHoverFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 const nav = document.getElementById('nav');
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 const progresso = document.getElementById('progressoLeitura');
-const hero = document.querySelector('.hero');
 const canvas = document.getElementById('campoParticulas');
 const varredor = document.getElementById('varredor');
 const btnTema = document.getElementById('btnTema');
@@ -73,27 +71,12 @@ const focoObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '-42% 0px -48% 0px', threshold: 0 });
 sections.forEach((s) => focoObserver.observe(s));
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-    } else if (!reduzirMovimento) {
-      /* Continuidade: ao sair da tela, volta a preparar o reveal */
-      entry.target.classList.remove('in');
-    }
-  });
-}, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-document.querySelectorAll('.reveal').forEach((el, i) => {
-  el.style.transitionDelay = `${Math.min(i % 6, 5) * 45}ms`;
-  revealObserver.observe(el);
-});
+document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
 
 document.querySelector('.scroll-cue')?.addEventListener('click', () => {
   document.getElementById('sobre')?.scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth' });
 });
 
-let mx = 0.5;
-let my = 0.35;
 let scrollYAnterior = window.scrollY;
 let scrollDir = 1;
 let faseContinua = 0;
@@ -131,68 +114,16 @@ function atualizarProgresso() {
   }
 }
 
-function atualizarParallax() {
-  if (reduzirMovimento || !hero) return;
-  const rect = hero.getBoundingClientRect();
-  const visivel = rect.bottom > 0 && rect.top < window.innerHeight;
-  if (!visivel) return;
-  const offset = Math.min(Math.max(-rect.top * 0.12, -40), 80);
-  hero.querySelectorAll('[data-depth]').forEach((el) => {
-    const depth = Number(el.dataset.depth || 0.2);
-    const dx = (mx - 0.5) * depth * 28;
-    const dy = (my - 0.5) * depth * 20 + offset * depth;
-    el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-  });
-}
-
 let scrollTick = false;
 window.addEventListener('scroll', () => {
   if (scrollTick) return;
   scrollTick = true;
   requestAnimationFrame(() => {
     atualizarProgresso();
-    atualizarParallax();
     scrollTick = false;
   });
 }, { passive: true });
 atualizarProgresso();
-
-if (temHoverFino && !reduzirMovimento) {
-  window.addEventListener('pointermove', (e) => {
-    mx = e.clientX / window.innerWidth;
-    my = e.clientY / window.innerHeight;
-    atualizarParallax();
-  }, { passive: true });
-}
-
-/* Floaties magnéticos leves — só no hero, sem afetar texto */
-if (temHoverFino && !reduzirMovimento) {
-  const floaties = [...document.querySelectorAll('.floaty')];
-  window.addEventListener('pointermove', (e) => {
-    floaties.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      const dx = e.clientX - cx;
-      const dy = e.clientY - cy;
-      const dist = Math.hypot(dx, dy);
-      if (dist < 140 && dist > 0.001) {
-        const forca = (1 - dist / 140) * 10;
-        el.style.translate = `calc(-50% + ${(dx / dist) * forca}px) calc(-50% + ${(dy / dist) * forca}px)`;
-      } else {
-        el.style.translate = '-50% -50%';
-      }
-    });
-  }, { passive: true });
-}
-
-/* Cards: ênfase no hover sem tilt agressivo que atrapalha leitura */
-if (temHoverFino && !reduzirMovimento) {
-  document.querySelectorAll('.project-card').forEach((card) => {
-    card.addEventListener('pointerenter', () => card.classList.add('card-ativo'));
-    card.addEventListener('pointerleave', () => card.classList.remove('card-ativo'));
-  });
-}
 
 /* Rede tech — fluxo muda com direção do scroll (continuidade nos dois sentidos) */
 (function iniciarRedeTech() {

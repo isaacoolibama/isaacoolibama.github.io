@@ -532,13 +532,14 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
 }
 @keyframes scrolldown { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
 
-/* ---------- reveal ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0, 0, 1), transform 0.7s cubic-bezier(0.2, 0, 0, 1);
+/* ---------- reveal (texto fixo — sem animação) ---------- */
+.reveal,
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
 }
-.reveal.in { opacity: 1; transform: translateY(0); }
 
 /* ---------- imersão ---------- */
 .progresso-leitura {
@@ -555,17 +556,11 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
 .holofote { display: none !important; }
 
 .project-card {
-  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), border-color 0.25s ease, box-shadow 0.3s ease, background 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-.project-card:hover,
-.project-card.card-ativo {
+.project-card:hover {
   border-color: color-mix(in srgb, var(--cyan) 45%, var(--border));
   box-shadow: 0 18px 40px -24px rgba(15, 42, 67, 0.18), 0 0 0 1px color-mix(in srgb, var(--marca) 22%, transparent);
-  transform: translateY(-3px);
-}
-.hero [data-depth] {
-  will-change: transform;
-  transition: transform 0.12s linear;
 }
 .scroll-cue {
   cursor: pointer;
@@ -608,7 +603,7 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
   padding: 20px;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
-.stat-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+.stat-card:hover { border-color: var(--blue); }
 .stat-num {
   font-family: var(--font-display);
   font-size: 1.9rem;
@@ -708,7 +703,7 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), border-color 0.25s ease, box-shadow 0.3s ease, background 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .project-top {
@@ -801,7 +796,7 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
   gap: 9px;
 }
 .chip .ico { width: 14px; height: 14px; color: var(--text-dim); flex-shrink: 0; }
-.chip:hover { color: var(--text); border-color: var(--blue); transform: translateX(3px); }
+.chip:hover { border-color: var(--blue); }
 .chip:hover .ico { color: var(--cyan); }
 
 /* ---------- education / certs ---------- */
@@ -861,7 +856,7 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
   padding: 16px;
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
-.edu-item:hover { transform: translateY(-3px) rotate(-0.4deg); border-color: var(--cyan); }
+.edu-item:hover { border-color: var(--cyan); }
 .edu-item .edu-icon { grid-column: 1; font-size: 1.35rem; }
 .edu-item .edu-body {
   grid-column: 1 / -1;
@@ -913,7 +908,7 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .cert-item { text-decoration: none; }
-.cert-item:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.cert-item:hover { border-color: var(--cyan); }
 .cert-item svg { width: 17px; height: 17px; margin-top: 3px; color: var(--cyan); flex-shrink: 0; }
 .cert-item strong { color: var(--text); }
 .cert-body {
@@ -947,7 +942,7 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
     linear-gradient(115deg, rgba(115, 214, 129, 0.09), rgba(115, 214, 129, 0) 55%),
     var(--bg-alt);
 }
-.cert-item--featured:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.cert-item--featured:hover { border-color: var(--cyan); }
 .cert-item--featured .cert-badge {
   width: 42px;
   height: auto;
@@ -1350,9 +1345,6 @@ html[data-dir="baixo"] .orbitas .o2 {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca) 28%, transparent),
     0 12px 28px -14px color-mix(in srgb, var(--marca) 35%, transparent);
 }
-.em-foco .btn-primary {
-  transform: translateY(-1px);
-}
 .em-foco .project-card,
 .em-foco .skill-card,
 .em-foco .stat-card,
@@ -1360,26 +1352,34 @@ html[data-dir="baixo"] .orbitas .o2 {
 .em-foco .cert-item {
   border-color: color-mix(in srgb, var(--marca) 28%, var(--border));
 }
-.em-foco .section-title,
-.em-foco .timeline-role {
-  text-shadow: 0 0 24px color-mix(in srgb, var(--marca) 18%, transparent);
-}
 
-/* Texto: hover reforça legibilidade, nunca desbota */
-a:hover,
-.about-text p a:hover,
+/* Texto sempre fixo: sem blur, sem sombra, sem troca de cor no hover do conteúdo */
+.reveal,
+.reveal.in,
+.hero-entrada {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+p, h1, h2, h3, h4, li, .section-title, .section-sub, .hero-desc, .hero-role,
+.timeline-list li, .about-text p, .project-desc, .project-name, .cert-body,
+.edu-title, .edu-meta, .chip, .footer-name, .footer-role {
+  text-shadow: none;
+}
+.about-text a:hover,
 .timeline-list a:hover,
-.footer-links a:hover {
-  color: var(--text);
+.hero-meta a:hover,
+.project-link:hover,
+.footer-links a:hover,
+.cert-item:hover strong,
+.cert-item:hover .cert-body {
+  color: inherit;
   opacity: 1;
 }
-.nav-links a:hover {
-  color: var(--text);
-  opacity: 1;
-}
-html[data-tema="claro"] .nav-links a:hover {
-  color: var(--agit-petrol, #0F2A43);
-}
+.hero-meta a:hover { border-bottom-color: var(--cyan); }
+.nav-links a:hover { color: var(--marca); }
 
 .ruido {
   position: absolute;
@@ -1408,14 +1408,10 @@ html[data-tema="claro"] .nav-links a:hover {
 }
 
 .hero-entrada {
-  opacity: 0;
-  transform: translateY(28px);
-  filter: blur(8px);
-  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(0.08s + var(--i, 0) * 0.09s);
-}
-@keyframes hero-rise {
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  opacity: 1;
+  transform: none;
+  filter: none;
+  animation: none;
 }
 
 .anel-energia {
@@ -1479,19 +1475,12 @@ html[data-tema="claro"] .nav-links a:hover {
 
 .gradient-text { color: var(--marca); }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(40px) scale(0.98);
-  filter: blur(6px);
-  transition:
-    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-}
+.reveal,
 .reveal.in {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
+  transform: none;
+  filter: none;
+  transition: none;
 }
 
 @keyframes grid-drift {
