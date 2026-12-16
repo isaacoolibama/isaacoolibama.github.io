@@ -582,7 +582,7 @@ html[data-tema="escuro"] .btn-tema .ico-tema--sol { display: block; }
   .malha,
   .orbitas span { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; filter: none; }
-  .progresso-leitura, .varredor, .campo-particulas, .linhas-fundo { display: none; }
+  .progresso-leitura, .varredor, .campo-particulas { display: none; }
   .project-card { transition: border-color 0.2s ease; }
 }
 
@@ -1294,8 +1294,9 @@ footer {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.9;
+  opacity: 1;
   pointer-events: none;
+  mix-blend-mode: normal;
 }
 
 /* Varredura tech — sobe/desce com a direção do scroll */
@@ -1318,63 +1319,6 @@ footer {
   transition: top 0.08s linear;
   mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
 }
-
-/* Linhas leves aleatórias — onda, cascata, estrela cadente */
-.linhas-fundo {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-.linha-fx {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.linha-fx svg {
-  display: block;
-  overflow: visible;
-}
-.linha-fx path,
-.linha-fx line {
-  fill: none;
-  stroke: color-mix(in srgb, var(--marca) 48%, transparent);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-}
-.linha-fx.petroleo path,
-.linha-fx.petroleo line {
-  stroke: color-mix(in srgb, var(--petroleo) 32%, transparent);
-}
-.linha-fx.onda {
-  left: -25%;
-  width: 150%;
-  height: 40px;
-}
-.linha-fx.onda svg { width: 100%; height: 40px; }
-.linha-fx.queda,
-.linha-fx.subida {
-  top: -10%;
-  width: 24px;
-  height: 120%;
-}
-.linha-fx.queda svg,
-.linha-fx.subida svg { width: 24px; height: 100%; }
-.linha-fx.estrela {
-  width: 120px;
-  height: 120px;
-}
-.linha-fx.estrela svg { width: 100%; height: 100%; }
-.linha-fx.estrela line {
-  stroke-width: 1.4;
-}
-.linha-fx.flash {
-  width: 40%;
-  height: 32px;
-}
-.linha-fx.flash svg { width: 100%; height: 32px; }
 
 html[data-dir="cima"] .malha {
   animation-direction: reverse;
@@ -1653,15 +1597,6 @@ html[data-tema="escuro"] .varredor {
     rgba(148, 163, 184, 0.06) 55%,
     transparent 100%
   );
-}
-
-html[data-tema="escuro"] .linha-fx path,
-html[data-tema="escuro"] .linha-fx line {
-  stroke: rgba(34, 197, 94, 0.38);
-}
-html[data-tema="escuro"] .linha-fx.petroleo path,
-html[data-tema="escuro"] .linha-fx.petroleo line {
-  stroke: rgba(148, 163, 184, 0.3);
 }
 
 html[data-tema="escuro"] .ruido {
