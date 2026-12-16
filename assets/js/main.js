@@ -71,7 +71,22 @@ const focoObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '-42% 0px -48% 0px', threshold: 0 });
 sections.forEach((s) => focoObserver.observe(s));
 
-document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+/* Entrada no scroll — uma vez; depois o texto fica estável (sem reagir ao mouse) */
+if (reduzirMovimento) {
+  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+} else {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i % 5, 4) * 40}ms`;
+    revealObserver.observe(el);
+  });
+}
 
 document.querySelector('.scroll-cue')?.addEventListener('click', () => {
   document.getElementById('sobre')?.scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth' });
@@ -172,8 +187,8 @@ atualizarProgresso();
     const dir = scrollDir;
     const prog = scrollNorm;
     /* Velocidade do fluxo: desce → para baixo; sobe → inverte e muda o padrão */
-    const fluxoY = dir * (0.18 + prog * 0.35);
-    const fluxoX = Math.sin(faseContinua * 0.7) * 0.12 * dir;
+    const fluxoY = dir * (0.32 + prog * 0.55);
+    const fluxoX = Math.sin(faseContinua * 0.85) * 0.2 * dir;
     const base = corBase();
     const escuro = temaAtual() === 'escuro';
 
