@@ -1,0 +1,15 @@
+:root {
+  --agit-green: #22C55E;
+  --agit-green-dark: #16A34A;
+  --agit-green-light: #86EFAC;
+  --agit-petrol: #0F2A43;
+  --agit-petrol-deep: #081A2C;
+  --agit-black: #000000;
+  --agit-white: #FFFFFF;
+  --agit-gray-50: #F8FAFC;
+  --agit-gray-200: #E2E8F0;
+  --agit-gray-400: #94A3B8;
+  --agit-gray-600: #475569;
+  --agit-font-sans: Inter, sans-serif;
+  --agit-font-mono: "JetBrains Mono", monospace;
+}

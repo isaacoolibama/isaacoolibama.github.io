@@ -6,7 +6,7 @@ Currículo online de **Isaac Oolibama Ramos Lacerda** — Analista de Sistemas (
 
 ## Stack
 
-HTML, CSS e JavaScript puros — sem build step, hospedado no GitHub Pages.
+HTML, CSS e JavaScript puros — tema claro/escuro AgitCode, fundo tech com scroll, hospedado no GitHub Pages.
 
 ```
 .
