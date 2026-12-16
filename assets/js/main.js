@@ -237,6 +237,58 @@ atualizarProgresso();
   requestAnimationFrame(passo);
 }());
 
+/* Linhas leves aleatórias — passam sozinhas no fundo (não só no scroll) */
+(function iniciarLinhasPassantes() {
+  const camada = document.getElementById('linhasFundo');
+  if (!camada || reduzirMovimento) return;
+
+  function caminhoAleatorio() {
+    const y1 = 20 + Math.random() * 20;
+    const y2 = 10 + Math.random() * 40;
+    const y3 = 15 + Math.random() * 30;
+    const y4 = 20 + Math.random() * 20;
+    return `M0 ${y1.toFixed(1)} C360 ${y2.toFixed(1)} 720 ${y3.toFixed(1)} 1440 ${y4.toFixed(1)}`;
+  }
+
+  function lançarLinha() {
+    const el = document.createElement('div');
+    el.className = `linha-passante${Math.random() > 0.55 ? ' petroleo' : ''}`;
+    const top = 8 + Math.random() * 78;
+    const dur = 9 + Math.random() * 14;
+    const atraso = Math.random() * 0.4;
+    const dy = (Math.random() - 0.5) * 40;
+    const dir = Math.random() > 0.5 ? 1 : -1;
+    el.style.top = `${top}%`;
+    el.innerHTML = `<svg viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="${caminhoAleatorio()}"/></svg>`;
+    camada.appendChild(el);
+
+    const de = dir > 0 ? '-8%' : '8%';
+    const para = dir > 0 ? '8%' : '-8%';
+    const anim = el.animate(
+      [
+        { transform: `translate3d(${de}, 0, 0)`, opacity: 0 },
+        { transform: `translate3d(0, ${dy * 0.35}px, 0)`, opacity: 0.55, offset: 0.18 },
+        { transform: `translate3d(${para}, ${dy}px, 0)`, opacity: 0 },
+      ],
+      {
+        duration: dur * 1000,
+        delay: atraso * 1000,
+        easing: 'linear',
+        fill: 'forwards',
+      },
+    );
+    anim.onfinish = () => el.remove();
+  }
+
+  lançarLinha();
+  function agenda() {
+    lançarLinha();
+    const proximo = 1800 + Math.random() * 3200;
+    setTimeout(agenda, proximo);
+  }
+  setTimeout(agenda, 1200 + Math.random() * 1500);
+}());
+
 /* Konami */
 const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let progress = 0;
